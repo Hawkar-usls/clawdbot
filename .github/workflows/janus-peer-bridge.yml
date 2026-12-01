@@ -1,0 +1,20 @@
+name: JANUS peer bridge contract
+on:
+  pull_request:
+    paths:
+      - 'scripts/janus-peer-bridge*'
+      - '.github/workflows/janus-peer-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/janus-peer-bridge.test.mjs
